@@ -3,7 +3,7 @@
    stage-coloured board, CSS 3D tilt / parallax / micro-interactions.
    Deliberately unlike HelpDesk AI's porcelain serif concierge look. */
 :root{
-  --ink:#14181d; --ink-2:#1d232b; --muted:#5d6672; --faint:#8a929e;
+  --ink:#14181d; --ink-2:#1d232b; --muted:#5d6672; --faint:#5f6873;
   --paper:#f2efe6; --panel:#fffdf6; --line:#ddd5c2; --line-2:#c9bfa4;
   --lime:#9fd41c; --lime-2:#c6f24e; --lime-ink:#3d5a00; --teal:#0f766e;
   --coral:#ff5c39; --amber:#d97706; --sky:#0284c7; --violet:#7c3aed;
@@ -49,7 +49,7 @@ button{font:inherit;cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;
   background:linear-gradient(100deg,var(--ink),var(--ink-2) 60%,#243015);color:#fff;border-radius:20px;
   padding:14px clamp(14px,3vw,24px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);
-  position:sticky;top:12px;z-index:30;animation:rise .6s var(--ease) both}
+  position:sticky;top:12px;z-index:30;animation:rise .6s var(--ease) backwards}
 .brand{display:flex;gap:13px;align-items:center}
 .brand strong{font-size:23px;font-weight:850;letter-spacing:-.03em;display:block;line-height:1.05}
 .brand strong em{font-style:normal;color:var(--lime-2)}
@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer}
 .demo .ghost:hover{border-color:var(--lime-2);color:var(--lime-2)}
 
 .hero{display:flex;justify-content:space-between;gap:28px;align-items:end;margin:40px 0 26px;flex-wrap:wrap;perspective:1200px}
-.hero-copy{animation:rise .7s .05s var(--ease) both;max-width:640px}
+.hero-copy{animation:rise .7s .05s var(--ease) backwards;max-width:640px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;
   color:var(--lime-ink);background:rgba(198,242,78,.35);border:1px solid rgba(159,212,28,.6);border-radius:999px;padding:6px 13px;margin-bottom:16px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(159,212,28,.25);animation:pulse 2.4s infinite}
@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1 1 340px;max-width:560px;perspective:1100px}
 .kpis div{color:#fff;border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transform-style:preserve-3d;
   background:linear-gradient(150deg,var(--ink-2),var(--ink) 65%);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);
-  animation:riseIn .55s var(--ease) both}
+  animation:riseIn .55s var(--ease) backwards}
 .kpis div:nth-child(2){animation-delay:.06s}.kpis div:nth-child(3){animation-delay:.12s}
 .kpis div:nth-child(4){animation-delay:.18s}.kpis div:nth-child(5){animation-delay:.24s}.kpis div:nth-child(6){animation-delay:.3s}
 .kpis div::after{content:"";position:absolute;width:120px;height:120px;border:1.5px dashed rgba(198,242,78,.4);border-radius:50%;right:-58px;top:-64px}
@@ -88,7 +88,7 @@ button{font:inherit;cursor:pointer}
 .kpis .alert{background:linear-gradient(150deg,#c2410c,#9a3412)}
 .kpis .alert::after{border-color:rgba(255,255,255,.4)}
 
-.banner{padding:13px 17px;border-radius:14px;margin-bottom:14px;font-weight:600;animation:pop .35s var(--ease) both}
+.banner{padding:13px 17px;border-radius:14px;margin-bottom:14px;font-weight:600;animation:pop .35s var(--ease) backwards}
 .banner.error{background:#fee2e2;color:#7f1d1d;border:1px solid #fecaca}
 .banner.ok{background:#ecfccb;color:#365314;border:1px solid #bef264}
 .banner button{margin-left:10px;padding:4px 14px;border-radius:999px;background:#fff;border:1px solid currentColor;font-weight:700}
@@ -104,7 +104,7 @@ button{border-radius:12px;border:1.5px solid transparent;padding:11px 18px;posit
   transition:transform .22s var(--ease),border-color .2s,box-shadow .25s,background .2s,color .2s}
 button:hover:not(:disabled){transform:translateY(-2px)}
 button:active:not(:disabled){transform:translateY(0) scale(.97)}
-.primary{background:linear-gradient(135deg,var(--lime),#6da800);color:#fff;font-weight:750;box-shadow:0 14px 26px -12px rgba(109,168,0,.8);text-shadow:0 1px 2px rgba(61,90,0,.4)}
+.primary{background:linear-gradient(135deg,var(--lime-2),var(--lime) 60%,#7fb800);color:var(--ink);font-weight:800;box-shadow:0 14px 26px -12px rgba(109,168,0,.8)}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
   transform:translateX(-120%);transition:transform .6s var(--ease)}
 .primary:hover:not(:disabled){box-shadow:0 18px 32px -12px rgba(109,168,0,.9)}
@@ -119,7 +119,7 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 .board{display:grid;grid-template-columns:repeat(6,minmax(196px,1fr));gap:14px;overflow-x:auto;padding:4px 2px 14px;
   scrollbar-width:thin;scrollbar-color:#c9bfa4 transparent;perspective:1400px}
 .col{background:linear-gradient(170deg,rgba(255,253,246,.9),#ece5d3);border:1px solid var(--line);border-radius:var(--radius);
-  padding:15px 13px;min-height:230px;position:relative;animation:riseIn .55s var(--ease) both}
+  padding:15px 13px;min-height:230px;position:relative;animation:riseIn .55s var(--ease) backwards}
 .col::before{content:"";position:absolute;left:13px;right:13px;top:0;height:5px;border-radius:0 0 6px 6px;background:var(--stage,#94a3b8)}
 .col[data-stage="New"]{--stage:var(--sky)} .col[data-stage="Contacted"]{--stage:var(--violet)}
 .col[data-stage="Qualified"]{--stage:var(--amber)} .col[data-stage="Proposal"]{--stage:var(--coral)}
@@ -147,7 +147,7 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 .state{background:var(--panel);border:1.5px dashed var(--line-2);border-radius:var(--radius);padding:38px 20px;text-align:center;color:#5b6470}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;align-items:start}
 .panel{background:linear-gradient(165deg,#fff,var(--panel) 55%);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,26px);
-  box-shadow:var(--shadow);animation:riseIn .55s var(--ease) both;position:relative;overflow:hidden}
+  box-shadow:var(--shadow);animation:riseIn .55s var(--ease) backwards;position:relative;overflow:hidden}
 .panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
   background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(159,212,28,.10),transparent 62%)}
 .panel:hover::before{opacity:1}
@@ -182,7 +182,9 @@ footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center;line-
 .factors strong{font-family:var(--mono);font-size:13px;color:var(--lime-ink)}
 .factors small{grid-column:1/-1;color:var(--faint)}
 
-/* pointer tilt targets (JS sets --rx/--ry; hover-only devices) */
+/* pointer tilt targets (JS sets --rx/--ry; hover-only devices).
+   Entrance animations use fill backwards, never both: fill forwards would
+   keep overriding the tilt transform after the entrance finished. */
 @media(hover:hover) and (pointer:fine){
   [data-tilt],.kpis>div,.board .card{transition:transform .45s var(--ease),box-shadow .35s,border-color .25s}
   [data-tilt].tilting,.kpis>div.tilting,.board .card.tilting{transition:transform .08s linear;

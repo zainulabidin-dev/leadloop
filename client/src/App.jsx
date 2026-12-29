@@ -30,7 +30,7 @@ function useMotionLayer(){
       const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
       el.style.setProperty("--mx",`${x*100}%`); el.style.setProperty("--my",`${y*100}%`);
       if(el.classList.contains("panel"))return; // glow only, no tilt on forms
-      el.style.setProperty("--ry",`${(x-.5)*9}deg`); el.style.setProperty("--rx",`${(.5-y)*8}deg`);
+      el.style.setProperty("--ry",`${(x-.5)*5}deg`); el.style.setProperty("--rx",`${(.5-y)*4.5}deg`);
       el.classList.add("tilting");
     };
     const onLeave=e=>{if(tiltEl&&!tiltEl.contains(e.relatedTarget))resetTilt();};

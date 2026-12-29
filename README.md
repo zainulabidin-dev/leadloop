@@ -2,6 +2,8 @@
 
 A CRM lead pipeline for small teams: track enquiries from first contact to won deal, with stages, follow-up dates, notes, search, source filters, pipeline value, CSV export — and a lead score that always shows its reasons.
 
+**Live demo:** https://leadloop-two.vercel.app (fictional sample leads, labelled in the UI; demo sign-in below)
+
 > Demo note: fictional sample leads, labelled in the UI. Without `MONGODB_URI` data is in-memory and may reset on restart/cold start. Demo accounts: `admin@leadloop.demo` / `LeadLoopAdmin123!` and `staff@leadloop.demo` / `LeadLoopStaff123!` (disable with `SEED_DEMO_ACCOUNTS=false`).
 
 ## Explainable scoring (honest AI note)
