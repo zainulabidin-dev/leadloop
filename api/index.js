@@ -1,0 +1,3 @@
+import {config} from "../server/src/config/env.js";import {createApp} from "../server/src/app.js";import {LeadService} from "../server/src/services/leadService.js";import {MemoryStore} from "../server/src/store/memoryStore.js";import {MongoStore} from "../server/src/store/mongoStore.js";
+let p;function getApp(){if(!p)p=(async()=>{let store;if(config.mongoUri){store=new MongoStore(config.mongoUri);await store.connect();}else store=new MemoryStore();const s=new LeadService(store);await s.seedIfEmpty();return createApp(s)})();return p}
+export default async function handler(req,res){return (await getApp())(req,res)}

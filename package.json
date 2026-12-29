@@ -1,0 +1,27 @@
+{
+  "name": "leadloop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LeadLoop — CRM lead pipeline for small teams (React, Node, Express, MongoDB-ready)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm --prefix client run build",
+    "check": "npm --prefix server run check",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5"
+  }
+}
