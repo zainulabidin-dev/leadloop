@@ -1,5 +1,9 @@
 # Changelog
 
+## Premium UI redesign — 2026-12-29
+
+- Charcoal + signal-lime pipeline-observatory identity: blueprint grid, loop-ring motif, mono numerals, stage-coloured board columns, pointer parallax, CSS 3D tilt on KPI/lead cards, shine micro-interactions, staggered entrances, 320px-safe responsive layout, reduced-motion support. No function, auth or explainable-scoring behaviour changed.
+
 ## QA responsive fix — 2026-12-29
 
 - Fixed 397px minimum layout width on small screens: top bar wraps, KPI grid uses `minmax(0,1fr)`, toolbar input shrinks, form rows stack under 560px. Verified by live CSS injection at 320px; local fix pending push/deploy.

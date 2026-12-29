@@ -6,7 +6,43 @@ const SOURCES = ["Website","Referral","LinkedIn","Email","Phone","Other"];
 const money = n => "$" + Number(n||0).toLocaleString();
 const today = () => new Date().toISOString().slice(0,10);
 
+
+// Premium motion layer: pointer parallax + 3D tilt + scroll parallax.
+// Purely decorative — disabled for reduced-motion and coarse pointers.
+function useMotionLayer(){
+  useEffect(()=>{
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine=window.matchMedia("(hover: hover) and (pointer: fine)");
+    if(reduced.matches)return undefined;
+    const root=document.documentElement; let raf=0;
+    const onScroll=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>root.style.setProperty("--scroll",String(window.scrollY)));};
+    window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+    if(!fine.matches)return ()=>{window.removeEventListener("scroll",onScroll);cancelAnimationFrame(raf);};
+    let tiltEl=null;
+    const resetTilt=()=>{tiltEl?.classList.remove("tilting");tiltEl=null;};
+    const onMove=e=>{
+      root.style.setProperty("--px",String((e.clientX/window.innerWidth-.5)*2));
+      root.style.setProperty("--py",String((e.clientY/window.innerHeight-.5)*2));
+      const el=e.target.closest?.("[data-tilt], .kpis > div, .board .card, .panel");
+      if(el!==tiltEl){resetTilt();tiltEl=el;}
+      if(!el)return;
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      el.style.setProperty("--mx",`${x*100}%`); el.style.setProperty("--my",`${y*100}%`);
+      if(el.classList.contains("panel"))return; // glow only, no tilt on forms
+      el.style.setProperty("--ry",`${(x-.5)*9}deg`); el.style.setProperty("--rx",`${(.5-y)*8}deg`);
+      el.classList.add("tilting");
+    };
+    const onLeave=e=>{if(tiltEl&&!tiltEl.contains(e.relatedTarget))resetTilt();};
+    window.addEventListener("pointermove",onMove,{passive:true});
+    document.addEventListener("pointerout",onLeave);
+    return ()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("pointermove",onMove);
+      document.removeEventListener("pointerout",onLeave);cancelAnimationFrame(raf);resetTilt();};
+  },[]);
+}
+
 export default function App(){
+  useMotionLayer();
   const [leads,setLeads]=useState([]); const [stats,setStats]=useState(null);
   const [loading,setLoading]=useState(true); const [error,setError]=useState("");
   const [q,setQ]=useState(""); const [source,setSource]=useState("");
@@ -48,12 +84,13 @@ export default function App(){
   const sel=selected?leads.find(l=>l.id===selected):null;
 
   return <div className="shell">
+    <div className="orbit" aria-hidden="true"><i/><i/><i/><i/></div>
     <header className="top">
-      <div className="brand"><span className="mark">L</span><div><strong>LeadLoop</strong><small>CRM lead pipeline</small></div></div>
+      <div className="brand"><span className="mark">L</span><div><strong>Lead<em>Loop</em></strong><small>CRM lead pipeline</small></div></div>
       <span className="demo">Demo workspace · sample data</span>{user&&<span className="demo">{user.name} · {user.role} <button className="ghost" onClick={async()=>{await api.logout();setUser(null);setLeads([]);}}>Sign out</button></span>}
     </header>
 
-    {authChecked&&!user&&<section className="panel authpanel"><h2>Sign in to LeadLoop</h2>
+    {authChecked&&!user&&<section className="panel authpanel"><span className="eyebrow">Pipeline observatory · demo</span><h2>Sign in to LeadLoop</h2>
       <p className="muted">Demo accounts (sample data only): admin@leadloop.demo / LeadLoopAdmin123! · staff@leadloop.demo / LeadLoopStaff123!</p>
       <form onSubmit={async e=>{e.preventDefault();setError("");try{const d=registering?await api.register(authForm.name,authForm.email,authForm.password):await api.login(authForm.email,authForm.password);setUser(d.user);}catch(err){setError(err.message);}}}>
       {registering&&<label>Name<input required value={authForm.name} onChange={e=>setAuthForm({...authForm,name:e.target.value})}/></label>}
@@ -63,7 +100,7 @@ export default function App(){
       <button className="ghost" onClick={()=>setRegistering(!registering)}>{registering?"Already have an account? Sign in":"New here? Create a staff account"}</button>
       {error&&<div className="banner error" role="alert">{error}</div>}</section>}
     {user&&<><section className="hero">
-      <div><h1>Every lead.<br/>One clear pipeline.</h1>
+      <div className="hero-copy"><span className="eyebrow">Explainable scoring · sample data</span><h1>Every lead.<br/>One clear <em>pipeline.</em></h1>
       <p>Track enquiries from first contact to won deal — stages, follow-up dates, notes and pipeline value, without spreadsheet chaos.</p></div>
       {stats && <div className="kpis">
         <div><span>Open leads</span><strong>{stats.open}</strong></div>
@@ -91,7 +128,7 @@ export default function App(){
     : visible.length===0 ? <div className="state">No leads match. Add your first lead below or clear the search.</div>
     : <section className="board" aria-label="Lead pipeline">
         {STAGES.map(stage=>{const rows=visible.filter(l=>l.stage===stage);return (
-          <div className="col" key={stage}>
+          <div className="col" key={stage} data-stage={stage}>
             <h2>{stage}<span>{rows.length}</span></h2>
             <p className="coltotal">{money(rows.reduce((s,l)=>s+l.value,0))}</p>
             {rows.length===0 && <p className="empty">No leads here yet.</p>}
