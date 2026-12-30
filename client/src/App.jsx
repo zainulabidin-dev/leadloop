@@ -52,6 +52,7 @@ export default function App(){
   const [user,setUser]=useState(null); const [authChecked,setAuthChecked]=useState(false);
   const [authForm,setAuthForm]=useState({name:"",email:"admin@leadloop.demo",password:"LeadLoopAdmin123!"}); const [registering,setRegistering]=useState(false);
   const [sortScore,setSortScore]=useState(false); const [explanation,setExplanation]=useState(null);
+  const [dueOnly,setDueOnly]=useState(false);
 
   async function load(){
     setLoading(true); setError("");
@@ -63,9 +64,12 @@ export default function App(){
 
   const visible=useMemo(()=>leads.filter(l=>{
     if(source && l.source!==source) return false;
+    if(dueOnly && (["Won","Lost"].includes(l.stage) || !l.nextFollowUp || l.nextFollowUp > today())) return false;
     if(q && ![l.name,l.company,l.email,l.owner].join(" ").toLowerCase().includes(q.toLowerCase())) return false;
     return true;
-  }).sort((a,b)=>sortScore?(b.scoring?.score||0)-(a.scoring?.score||0):0),[leads,q,source,sortScore]);
+  }).sort((a,b)=>sortScore?(b.scoring?.score||0)-(a.scoring?.score||0):0),[leads,q,source,sortScore,dueOnly]);
+
+  const dueCount = leads.filter(l => !["Won","Lost"].includes(l.stage) && l.nextFollowUp && l.nextFollowUp <= today()).length;
 
   async function act(fn,msg){ setSaving(true); setError("");
     try{ await fn(); await load(); setNotice(msg); setTimeout(()=>setNotice(""),3000); }
@@ -120,6 +124,9 @@ export default function App(){
       <select aria-label="Filter by source" value={source} onChange={e=>setSource(e.target.value)}>
         <option value="">All sources</option>{SOURCES.map(s=><option key={s}>{s}</option>)}
       </select>
+      <button className="ghost" onClick={()=>setDueOnly(!dueOnly)} aria-pressed={dueOnly}>
+        {dueOnly ? "Showing due follow-ups" : "Follow-ups due"}{dueCount ? ` · ${dueCount}` : ""}
+      </button>
       <button className="ghost" onClick={()=>setSortScore(!sortScore)}>{sortScore?"Sort: highest score":"Sort by score"}</button>
       <button className="ghost" onClick={exportCsv} disabled={!visible.length}>Export CSV</button>
     </section>
